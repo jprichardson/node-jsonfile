@@ -16,7 +16,7 @@ async function _readFile (file, options = {}) {
 
   const shouldThrow = 'throws' in options ? options.throws : true
 
-  let data = await universalify.fromCallback(fs.readFile)(file, options)
+  let data = await universalify.fromCallback(fs.readFile).call(fs, file, options)
 
   data = stripBom(data)
 
@@ -65,7 +65,7 @@ async function _writeFile (file, obj, options = {}) {
 
   const str = stringify(obj, options)
 
-  await universalify.fromCallback(fs.writeFile)(file, str, options)
+  await universalify.fromCallback(fs.writeFile).call(fs, file, str, options)
 }
 
 const writeFile = universalify.fromPromise(_writeFile)
